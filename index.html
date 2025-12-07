@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Условия турнира</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #eef2ff;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      max-width: 400px;
+      text-align: center;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    .btn {
+      width: 100%; background: #2563eb; color: white;
+      border: none; padding: 10px; font-size: 16px;
+      border-radius: 8px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Условия турнира</h2>
+  <p>
+    <p>  1)    Участвуя в турнире, вы подтверждаете, что ознакомились со всеми правилами и обязуетесь их не нарушать.</p>
+
+<p>  2)    Организаторы не несут ответственности за ваше поражение — вы принимаете участие добровольно и осознаёте риск проигрыша.</p>
+
+<p>  3)    Претензии по результатам турнира не принимаются. Итоги являются окончательными.</p>
+
+<p>  4)    Вы подтверждаете, что вас никто не заставлял участвовать — участие является полностью добровольным.</p>
+
+<p>  5)    В случае нарушения правил вы можете быть дисквалифицированы без возможности обжалования.</p>
+  </p>
+
+  <label class="checkbox-label">
+    <input type="checkbox" id="sendCheckbox" />
+    Отправить подтверждение
+  </label>
+  <a href="form.html">
+  <button class="btn">Дальше</button>
+</a>
+</div>
+
+<script>
+  // ВАЖНО! Замените на свой токен бота и chat_id
+  const BOT_TOKEN = '8220196283:AAGuxmkS8SPCiuIdqdJBT5cgBZeudkIGhIY';
+  const CHAT_ID = '5476936892';
+
+  const checkbox = document.getElementById('sendCheckbox');
+
+  checkbox.addEventListener('change', () => {
+    if (checkbox.checked) {
+      const message = encodeURIComponent('Пользователь подтвердил текст ✅');
+
+      fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${message}`)
+        .then(res => {
+          if(res.ok) alert('Подтверждение отправлено в Telegram!');
+          else alert('Ошибка при отправке.');
+        })
+        .catch(err => alert('Ошибка: ' + err));
+
+      // Можно сразу снять галочку после отправки
+      checkbox.checked = false;
+    }
+  });
+</script>
+
+</body>
+</html>

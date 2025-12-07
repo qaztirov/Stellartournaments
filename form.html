@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Данные для входа в турнир</title>
+  <style>
+    body { background: #eef2ff; font-family: Arial; }
+    .form-box {
+      width: 100%; max-width: 420px; margin: 60px auto;
+      background: white; padding: 25px; border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 100%; padding: 10px; border: 1px solid #ccc;
+      border-radius: 6px; margin-bottom: 12px; font-size: 15px;
+    }
+    .btn {
+      width: 100%; background: #2563eb; color: white;
+      border: none; padding: 10px; font-size: 16px;
+      border-radius: 8px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-box">
+  <h3>Введите данные для подтверждение</h3>
+
+  <form id="tgForm">
+    <label>Ваш ник в Brawl Stars:</label>
+    <input type="text" id="name" required>
+
+    <label>Ваш Telegram юз :</label>
+    <input type="text" id="contact" required>
+
+    <label>Оплата чем, ФИ, сколько вы отправили:</label>
+    <textarea id="message" rows="4" required></textarea>
+
+    <button class="btn" type="submit">Отправить данные</button>
+  </form>
+</div>
+
+<script>
+  const BOT_TOKEN = "8220196283:AAGuxmkS8SPCiuIdqdJBT5cgBZeudkIGhIY";
+  const CHAT_ID   = "5476936892";
+
+  document.getElementById("tgForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const contact = document.getElementById("contact").value;
+    const message = document.getElementById("message").value;
+
+    const text =
+`📩 Новая участник:
+👤 Ник в Brawl Stars: ${name}
+📞 Юз в телеграм: ${contact}
+💬 Сообщение к нам: ${message}`;
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: text,
+      })
+    })
+    .then(res => alert("Отправлено!"))
+    .catch(err => alert("Ошибка отправки"));
+  });
+</script>
+
+</body>
+</html>
